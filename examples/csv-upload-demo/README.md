@@ -13,7 +13,7 @@ CsvUploadFunctionUrl
 Then replace this value in `csv-upload-demo.html`:
 
 ```js
-const lambdaUrl = "https://REPLACE_WITH_LAMBDA_FUNCTION_URL/";
+const lambdaUrl = "https://lsj4mjdbncf6cbqvf7hxzp2d6m0figtw.lambda-url.us-east-1.on.aws/";
 ```
 
 ## CSV Structure

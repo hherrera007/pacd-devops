@@ -1,0 +1,11 @@
+fecha,producto,categoria,cantidad,precio_unitario,cliente
+2026-07-01,Laptop,Tecnologia,1,1200.00,Juan Perez
+2026-07-02,Mouse,Tecnologia,2,25.50,Ana Torres
+2026-07-03,Libro,Educacion,3,18.00,Luis Gomez
+2026-07-04,Camiseta,Ropa,2,35.00,Maria Lopez
+2026-07-05,Escritorio,Hogar,1,250.00,Carlos Ruiz
+2026-07-06,,Tecnologia,1,100.00,Lucia Ramos
+2026-07-07,Teclado,Tecnologia,0,45.00,Pedro Diaz
+2026-07-08,Monitor,Tecnologia,1,-150.00,Sofia Castro
+2026-07-09,Mochila,Accesorios,1,60.00,
+2026-07-10,Auriculares,Tecnologia,-2,0.00,Diego Vega

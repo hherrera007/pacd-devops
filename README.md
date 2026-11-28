@@ -1,5 +1,17 @@
 # Welcome to PACD Stack
 
+## Current Demo URLs
+
+These URLs can change when resources are recreated. Use the latest CloudFormation outputs.
+
+| Service | Function URL |
+| --- | --- |
+| Category analytics | https://jys4ph2rg6jh32mrdmfqi3235e0qnptk.lambda-url.us-east-1.on.aws/ |
+| Category events | https://zsbcqromiwlijhmr2bbokftn6q0atkxb.lambda-url.us-east-1.on.aws/ |
+| Crypto prices | https://nzfdtb6cqe6cp3ryb7k7jiy45i0mbuck.lambda-url.us-east-1.on.aws/ |
+| CSV upload | https://lsj4mjdbncf6cbqvf7hxzp2d6m0figtw.lambda-url.us-east-1.on.aws/ |
+| External products | https://ua24ux2b4x2p27c26axdruubfi0hiqzv.lambda-url.us-east-1.on.aws/ |
+
 This repository contains the AWS CDK Python project for the PACD stack.
 
 ## Prerequisites
