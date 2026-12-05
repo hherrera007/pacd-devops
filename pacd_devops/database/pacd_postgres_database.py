@@ -22,7 +22,7 @@ class PacdPostgresDatabase(Construct):
             self,
             "PacdPostgresDatabase",
             engine=rds.DatabaseInstanceEngine.postgres(
-                version=rds.PostgresEngineVersion.VER_16_3,
+                version=rds.PostgresEngineVersion.VER_16,
             ),
             # Reads credentials from local environment variables, not Secrets Manager.
             credentials=rds.Credentials.from_password(
