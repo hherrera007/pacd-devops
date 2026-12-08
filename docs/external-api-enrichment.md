@@ -13,10 +13,7 @@ The Lambda is intentionally outside the VPC so it can call public internet APIs 
 ## Request
 
 ```bash
-curl -X POST \
-  -H "Content-Type: application/json" \
-  -d "{\"category\":\"Electronics\"}" \
-  "<ExternalApiEnrichmentFunctionUrl>"
+curl "<ExternalApiEnrichmentFunctionUrl>?category=smartphones"
 ```
 
 ## Dashboard
@@ -34,7 +31,7 @@ Paste the deployed `ExternalApiEnrichmentFunctionUrl`, select a category, and lo
 The Lambda writes JSON files under:
 
 ```text
-s3://<EXTERNAL_API_BUCKET_NAME>/external-api-enrichment/category-cache/
+s3://<EXTERNAL_API_BUCKET_NAME>/external-api-enrichment/category-cache/dummyjson/
 ```
 
 Each file includes:
@@ -47,7 +44,9 @@ Each file includes:
 
 The cache key is based on the requested category, so a repeated category request returns the existing S3 object.
 
-The demo categories must match the category names returned by `PRODUCTS_API_URL`. The current dashboard uses real categories from `https://api.escuelajs.co/api/v1/products`, such as `Electronics`, `Shoes`, `Miscellaneous`, and `pet supplies`.
+The dashboard sends DummyJSON category slugs, such as `smartphones`, `laptops`, and `beauty`. Matching is exact and case-insensitive. The Lambda requests all products with `limit=0`, then returns up to 10 matching products. Image arrays support the carousel, with `thumbnail` as a fallback. See [DummyJSON documentation](https://dummyjson.com/docs/products).
+
+The `dummyjson/` cache prefix avoids reusing data from the previous provider. Existing cache files are not deleted. Repeated category requests reuse this cache without an expiry; delete the category cache object to refresh it.
 
 ## Configuration
 
@@ -55,11 +54,11 @@ Set these values in `.env`:
 
 ```text
 EXTERNAL_API_BUCKET_NAME=<GLOBALLY_UNIQUE_EXTERNAL_API_BUCKET_NAME>
-PRODUCTS_API_URL=https://api.escuelajs.co/api/v1/products
+PRODUCTS_API_URL=https://dummyjson.com/products?limit=0
 ```
 
 S3 bucket names must be globally unique across all AWS accounts.
 
 ## CORS
 
-The Lambda Function URL handles CORS for the browser dashboard. The Lambda response only returns `Content-Type` to avoid duplicate `Access-Control-Allow-Origin` headers.
+The dashboard uses `GET ?category=smartphones` without a request body. The Lambda Function URL allows GET and handles CORS for the browser dashboard. The Lambda response only returns `Content-Type` to avoid duplicate `Access-Control-Allow-Origin` headers. Deploy the CDK and Lambda changes together to apply this request contract.

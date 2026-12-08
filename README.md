@@ -188,7 +188,7 @@ DATABASE_NAME=pacd
 FILES_BUCKET_NAME=<GLOBALLY_UNIQUE_FILES_BUCKET_NAME>
 CATEGORY_EVENTS_BUCKET_NAME=<GLOBALLY_UNIQUE_CATEGORY_EVENTS_BUCKET_NAME>
 EXTERNAL_API_BUCKET_NAME=<GLOBALLY_UNIQUE_EXTERNAL_API_BUCKET_NAME>
-PRODUCTS_API_URL=https://api.escuelajs.co/api/v1/products
+PRODUCTS_API_URL=https://dummyjson.com/products?limit=0
 BINANCE_PRICE_URL=https://data-api.binance.vision/api/v3/ticker/price
 CRYPTO_PRICE_CACHE_TTL_SECONDS=10
 ```
@@ -282,10 +282,10 @@ After deployment, CloudFormation prints the public external API enrichment Lambd
 ExternalApiEnrichmentFunctionUrl
 ```
 
-The Lambda calls the external API configured by `PRODUCTS_API_URL`, filters products by category, and writes a category cache to:
+The dashboard calls the Lambda with `GET ?category=smartphones`, without a request body. The Lambda calls DummyJSON through `PRODUCTS_API_URL`, filters products by the exact category slug, and writes a category cache to:
 
 ```text
-s3://<EXTERNAL_API_BUCKET_NAME>/external-api-enrichment/
+s3://<EXTERNAL_API_BUCKET_NAME>/external-api-enrichment/category-cache/dummyjson/
 ```
 
 More details: [docs/external-api-enrichment.md](docs/external-api-enrichment.md)

@@ -13,7 +13,7 @@ This folder contains a static dashboard for the external API product cache Lambd
 The first successful request for a category calls the external products API and writes one JSON cache file to:
 
 ```text
-s3://<EXTERNAL_API_BUCKET_NAME>/external-api-enrichment/category-cache/
+s3://<EXTERNAL_API_BUCKET_NAME>/external-api-enrichment/category-cache/dummyjson/
 ```
 
 Repeated requests for the same category read the existing S3 cache file instead of calling the external API again.
@@ -41,13 +41,13 @@ The Lambda uses these `.env` variables from the stack:
 
 ```text
 EXTERNAL_API_BUCKET_NAME=<GLOBALLY_UNIQUE_EXTERNAL_API_BUCKET_NAME>
-PRODUCTS_API_URL=https://api.escuelajs.co/api/v1/products
+PRODUCTS_API_URL=https://dummyjson.com/products?limit=0
 ```
 
 S3 bucket names must be globally unique across all AWS accounts.
 
 ## CORS
 
-The dashboard sends a browser `POST` request to the Lambda Function URL.
+The dashboard sends `GET ?category=smartphones` to the Lambda Function URL without a request body. Category values come from DummyJSON slugs; product images support the existing carousel.
 
-The Lambda Function URL allows `POST` and `OPTIONS` requests from any origin for this demo.
+The Lambda Function URL allows GET from any origin and handles OPTIONS preflight automatically. Deploy the Lambda and CDK changes together before using the updated dashboard.

@@ -18,11 +18,12 @@ def handler(event, _context):
 
     if method == "OPTIONS":
         return response(204, {})
-    if method != "POST":
-        return response(405, {"message": "Use POST to enrich external product data."})
+    if method != "GET":
+        return response(405, {"message": "Use GET with the category query parameter."})
 
-    payload = parse_body(event)
-    category = str(payload.get("category", "")).strip() or "Electronics"
+    # GET parameters belong in the query string, not the request body.
+    payload = event.get("queryStringParameters") or {}
+    category = str(payload.get("category", "")).strip().lower() or "smartphones"
     cache_key = category_cache_key(category)
 
     # Reuses the S3 category cache before calling the external API.
@@ -111,7 +112,7 @@ def normalize_product(product):
         "title": product.get("title") or product.get("name"),
         "category": normalize_category(product.get("category")),
         "price": product.get("price"),
-        "image": product.get("image") or product.get("images"),
+        "image": product.get("images") or product.get("image") or product.get("thumbnail"),
     }
 
 
@@ -122,9 +123,9 @@ def normalize_category(value):
 
 
 def category_cache_key(category):
-    # Creates one stable S3 cache file per requested category.
+    # Isolates DummyJSON results from the previous provider's cache.
     safe_category = quote(category.strip().lower().replace(" ", "-"), safe="-")
-    return f"{os.environ['OUTPUT_PREFIX']}category-cache/{safe_category}.json"
+    return f"{os.environ['OUTPUT_PREFIX']}category-cache/dummyjson/{safe_category}.json"
 
 
 def read_cached_payload(object_key):
@@ -151,15 +152,6 @@ def store_payload(object_key, payload):
         Body=json.dumps(payload).encode("utf-8"),
         ContentType="application/json",
     )
-
-
-def parse_body(event):
-    # Keeps invalid JSON from crashing the demo endpoint.
-    body = event.get("body") or "{}"
-    try:
-        return json.loads(body)
-    except json.JSONDecodeError:
-        return {}
 
 
 def response(status_code, body):

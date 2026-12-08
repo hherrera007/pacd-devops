@@ -48,7 +48,7 @@ class ExternalApiEnrichment(Construct):
             environment={
                 "BUCKET_NAME": bucket.bucket_name,
                 "OUTPUT_PREFIX": "external-api-enrichment/",
-                "PRODUCTS_API_URL": os.getenv("PRODUCTS_API_URL", "https://api.escuelajs.co/api/v1/products"),
+                "PRODUCTS_API_URL": os.getenv("PRODUCTS_API_URL", "https://dummyjson.com/products?limit=0"),
             },
         )
 
@@ -59,7 +59,7 @@ class ExternalApiEnrichment(Construct):
             # Public demo endpoint; no AWS auth required.
             auth_type=lambda_.FunctionUrlAuthType.NONE,
             cors=lambda_.FunctionUrlCorsOptions(
-                allowed_methods=[lambda_.HttpMethod.POST],
+                allowed_methods=[lambda_.HttpMethod.GET],
                 allowed_origins=["*"],
                 allowed_headers=["content-type"],
             ),
